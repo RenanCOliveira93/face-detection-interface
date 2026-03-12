@@ -72,6 +72,12 @@ const Index = () => {
         {/* Demo controls */}
         <div className="absolute bottom-4 right-[calc(20rem+1rem)] z-20 flex gap-2">
           <button
+            onClick={() => setCameraOn((prev) => !prev)}
+            className="rounded-sm border border-border bg-background/70 px-3 py-1.5 font-mono-display text-xs uppercase tracking-wider text-destructive backdrop-blur-sm transition-colors hover:bg-secondary"
+          >
+            {cameraOn ? "Desligar Cam" : "Ligar Cam"}
+          </button>
+          <button
             onClick={handleSimulateInfo}
             className="rounded-sm border border-border bg-background/70 px-3 py-1.5 font-mono-display text-xs uppercase tracking-wider text-log-info backdrop-blur-sm transition-colors hover:bg-secondary"
           >
