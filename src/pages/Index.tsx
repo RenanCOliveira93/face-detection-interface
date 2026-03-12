@@ -6,6 +6,7 @@ import LogPanel, { type LogEntry } from "@/components/LogPanel";
 const Index = () => {
   const [logs, setLogs] = useState<LogEntry[]>([]);
   const [alert, setAlert] = useState(false);
+  const [cameraOn, setCameraOn] = useState(true);
 
   const addLog = useCallback((message: string, type: LogEntry["type"]) => {
     const entry: LogEntry = {
