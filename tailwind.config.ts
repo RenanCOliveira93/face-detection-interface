@@ -13,6 +13,10 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        mono: ['"JetBrains Mono"', 'monospace'],
+        'mono-display': ['"Share Tech Mono"', 'monospace'],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -46,6 +50,15 @@ export default {
         card: {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
+        },
+        monitor: {
+          glow: "hsl(var(--monitor-glow))",
+        },
+        log: {
+          success: "hsl(var(--log-success))",
+          warning: "hsl(var(--log-warning))",
+          error: "hsl(var(--log-error))",
+          info: "hsl(var(--log-info))",
         },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
