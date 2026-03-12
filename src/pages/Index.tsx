@@ -6,6 +6,7 @@ import LogPanel, { type LogEntry } from "@/components/LogPanel";
 const Index = () => {
   const [logs, setLogs] = useState<LogEntry[]>([]);
   const [alert, setAlert] = useState(false);
+  const [cameraOn, setCameraOn] = useState(true);
 
   const addLog = useCallback((message: string, type: LogEntry["type"]) => {
     const entry: LogEntry = {
@@ -40,7 +41,13 @@ const Index = () => {
       {/* Main monitor area */}
       <div className="relative flex-1">
         {/* Webcam */}
-        <WebcamFeed />
+        {cameraOn ? (
+          <WebcamFeed />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center bg-background">
+            <p className="font-mono-display text-lg text-muted-foreground">Câmera desligada</p>
+          </div>
+        )}
 
         {/* Scanline effect */}
         <div className="scanline absolute inset-0 z-10" />
@@ -64,6 +71,12 @@ const Index = () => {
 
         {/* Demo controls */}
         <div className="absolute bottom-4 right-[calc(20rem+1rem)] z-20 flex gap-2">
+          <button
+            onClick={() => setCameraOn((prev) => !prev)}
+            className="rounded-sm border border-border bg-background/70 px-3 py-1.5 font-mono-display text-xs uppercase tracking-wider text-destructive backdrop-blur-sm transition-colors hover:bg-secondary"
+          >
+            {cameraOn ? "Desligar Cam" : "Ligar Cam"}
+          </button>
           <button
             onClick={handleSimulateInfo}
             className="rounded-sm border border-border bg-background/70 px-3 py-1.5 font-mono-display text-xs uppercase tracking-wider text-log-info backdrop-blur-sm transition-colors hover:bg-secondary"
