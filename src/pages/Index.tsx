@@ -41,7 +41,13 @@ const Index = () => {
       {/* Main monitor area */}
       <div className="relative flex-1">
         {/* Webcam */}
-        <WebcamFeed />
+        {cameraOn ? (
+          <WebcamFeed />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center bg-background">
+            <p className="font-mono-display text-lg text-muted-foreground">Câmera desligada</p>
+          </div>
+        )}
 
         {/* Scanline effect */}
         <div className="scanline absolute inset-0 z-10" />
