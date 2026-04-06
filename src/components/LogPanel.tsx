@@ -32,7 +32,7 @@ const LogPanel = ({ logs }: { logs: LogEntry[] }) => {
   return (
     <div
       className="flex h-full w-80 flex-col"
-      style={{ background: "#0F172A", borderLeft: "1px solid rgba(255,255,255,0.08)" }}
+      style={{ background: "#FFFFFF", borderLeft: "1px solid #E2E8F0" }}
     >
       {/* Header */}
       <div
