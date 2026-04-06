@@ -40,7 +40,7 @@ const LogPanel = ({ logs }: { logs: LogEntry[] }) => {
         style={{ borderBottom: "1px solid #E2E8F0" }}
       >
         <Activity className="h-4 w-4" style={{ color: "#0D9488" }} />
-        <span className="text-sm font-semibold" style={{ color: "#E2E8F0" }}>
+        <span className="text-sm font-semibold" style={{ color: "#1E293B" }}>
           Eventos
         </span>
         <span
