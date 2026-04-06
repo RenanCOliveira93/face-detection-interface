@@ -37,7 +37,7 @@ const LogPanel = ({ logs }: { logs: LogEntry[] }) => {
       {/* Header */}
       <div
         className="flex items-center gap-2 px-4 py-3"
-        style={{ borderBottom: "1px solid rgba(255,255,255,0.08)" }}
+        style={{ borderBottom: "1px solid #E2E8F0" }}
       >
         <Activity className="h-4 w-4" style={{ color: "#0D9488" }} />
         <span className="text-sm font-semibold" style={{ color: "#E2E8F0" }}>
