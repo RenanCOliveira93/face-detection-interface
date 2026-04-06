@@ -62,7 +62,7 @@ const Index = () => {
   }, [connected]);
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden" style={{ background: "#0F172A" }}>
+    <div className="flex h-screen w-screen overflow-hidden" style={{ background: "#FFFFFF" }}>
       {/* Main monitor area */}
       <div className="relative flex-1">
         {cameraOn ? (
