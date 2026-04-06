@@ -4,7 +4,7 @@ import { ArrowLeft, Upload, UserPlus, FileSpreadsheet, Trash2, Send } from "luci
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
-import { registerStudent, fetchFaces, type RegisteredFace } from "@/lib/api";
+import { registerStudent, fetchFaces } from "@/lib/api";
 import { useQuery } from "@tanstack/react-query";
 import * as XLSX from "xlsx";
 import Papa from "papaparse";
