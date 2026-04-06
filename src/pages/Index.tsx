@@ -4,7 +4,8 @@ import WebcamFeed from "@/components/WebcamFeed";
 import DateTimeOverlay from "@/components/DateTimeOverlay";
 import LogPanel, { type LogEntry } from "@/components/LogPanel";
 import { useBackendStatus } from "@/hooks/useBackendStatus";
-import { UserPlus } from "lucide-react";
+import { UserPlus, Video, VideoOff, Wifi, WifiOff } from "lucide-react";
+import logo from "@/assets/logo-teyatech.png";
 
 const Index = () => {
   const [logs, setLogs] = useState<LogEntry[]>([]);
@@ -26,7 +27,6 @@ const Index = () => {
     }
   }, []);
 
-  // Sync backend events into logs
   const [lastEventId, setLastEventId] = useState<number | null>(null);
 
   useEffect(() => {
@@ -48,7 +48,6 @@ const Index = () => {
     }
   }, [events, lastEventId, addLog]);
 
-  // Backend status into logs
   useEffect(() => {
     if (!status) return;
     if (status.status === "unknown") {
@@ -56,7 +55,6 @@ const Index = () => {
     }
   }, [status?.status]);
 
-  // Connection status
   useEffect(() => {
     if (connected) {
       addLog("Conectado ao backend", "info");
@@ -64,33 +62,40 @@ const Index = () => {
   }, [connected]);
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-background">
+    <div className="flex h-screen w-screen overflow-hidden" style={{ background: "#0F172A" }}>
       {/* Main monitor area */}
       <div className="relative flex-1">
         {cameraOn ? (
           <WebcamFeed useBackend={true} />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-background">
-            <p className="font-mono-display text-lg text-muted-foreground">Câmera desligada</p>
+          <div className="flex h-full w-full items-center justify-center" style={{ background: "#0F172A" }}>
+            <div className="text-center">
+              <VideoOff className="h-16 w-16 mx-auto mb-4" style={{ color: "#334155" }} />
+              <p className="text-lg font-medium" style={{ color: "#64748B" }}>Câmera desligada</p>
+            </div>
           </div>
         )}
-
-        {/* Scanline effect */}
-        <div className="scanline absolute inset-0 z-10" />
 
         {/* Date/Time overlay */}
         <DateTimeOverlay />
 
-        {/* Connection indicator */}
-        <div className="absolute right-4 top-4 z-20 select-none">
-          <div className="rounded-sm bg-background/70 px-3 py-1.5 backdrop-blur-sm monitor-border flex items-center gap-2">
-            <span className={`inline-block h-2 w-2 rounded-full ${connected ? "bg-log-success animate-pulse" : "bg-log-error"}`} />
-            <span className="font-mono-display text-xs uppercase tracking-wider text-muted-foreground">
+        {/* Top-right: logo + status */}
+        <div className="absolute right-4 top-4 z-20 select-none flex items-center gap-3">
+          <div
+            className="flex items-center gap-2 rounded-lg px-3 py-2 backdrop-blur-md"
+            style={{ background: "rgba(15,23,42,0.7)", border: "1px solid rgba(255,255,255,0.1)" }}
+          >
+            {connected ? (
+              <Wifi className="h-3.5 w-3.5" style={{ color: "#34D399" }} />
+            ) : (
+              <WifiOff className="h-3.5 w-3.5" style={{ color: "#F87171" }} />
+            )}
+            <span className="text-xs font-medium" style={{ color: connected ? "#34D399" : "#F87171" }}>
               {connected ? "Online" : "Offline"}
             </span>
             {status && (
-              <span className="font-mono-display text-xs text-muted-foreground ml-2">
-                {status.registered_faces} alunos | {status.active_tracks} ativos
+              <span className="text-xs ml-1" style={{ color: "#94A3B8" }}>
+                · {status.registered_faces} alunos · {status.active_tracks} ativos
               </span>
             )}
           </div>
@@ -98,33 +103,56 @@ const Index = () => {
 
         {/* Alert overlay */}
         {alert && (
-          <div className="alert-overlay absolute inset-0 z-30 animate-pulse-alert" />
+          <div
+            className="absolute inset-0 z-30 pointer-events-none"
+            style={{
+              background: "radial-gradient(ellipse at center, rgba(220,38,38,0.15) 0%, rgba(220,38,38,0.3) 100%)",
+              border: "2px solid rgba(239,68,68,0.5)",
+              animation: "pulse-alert 1.5s ease-in-out infinite",
+            }}
+          />
         )}
 
-        {/* System label */}
-        <div className="absolute bottom-4 left-4 z-20 select-none">
-          <div className="rounded-sm bg-background/70 px-4 py-2 backdrop-blur-sm monitor-border">
-            <span className="font-mono-display text-xs uppercase tracking-[0.2em] text-muted-foreground">
-              FaceGuard v1.0 — Sistema de Reconhecimento Facial
-            </span>
-          </div>
-        </div>
+        {/* Bottom bar */}
+        <div className="absolute bottom-0 left-0 right-0 z-20">
+          <div
+            className="flex items-center justify-between px-5 py-3 backdrop-blur-md"
+            style={{ background: "rgba(15,23,42,0.75)", borderTop: "1px solid rgba(255,255,255,0.08)" }}
+          >
+            {/* Logo + label */}
+            <div className="flex items-center gap-3">
+              <img src={logo} alt="TeyaTech" className="h-6 brightness-0 invert opacity-80" />
+              <span className="text-xs font-medium" style={{ color: "#64748B" }}>
+                Sistema de Presença
+              </span>
+            </div>
 
-        {/* Controls */}
-        <div className="absolute bottom-4 right-[calc(20rem+1rem)] z-20 flex gap-2">
-          <Link
-            to="/cadastro"
-            className="rounded-sm border border-border bg-background/70 px-3 py-1.5 font-mono-display text-xs uppercase tracking-wider text-primary backdrop-blur-sm transition-colors hover:bg-secondary flex items-center gap-1.5"
-          >
-            <UserPlus className="h-3.5 w-3.5" />
-            Cadastrar Alunos
-          </Link>
-          <button
-            onClick={() => setCameraOn((prev) => !prev)}
-            className="rounded-sm border border-border bg-background/70 px-3 py-1.5 font-mono-display text-xs uppercase tracking-wider text-destructive backdrop-blur-sm transition-colors hover:bg-secondary"
-          >
-            {cameraOn ? "Desligar Cam" : "Ligar Cam"}
-          </button>
+            {/* Controls */}
+            <div className="flex items-center gap-2">
+              <Link
+                to="/cadastro"
+                className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-all"
+                style={{ background: "rgba(13,148,136,0.15)", color: "#2DD4BF", border: "1px solid rgba(13,148,136,0.3)" }}
+                onMouseEnter={(e) => { e.currentTarget.style.background = "rgba(13,148,136,0.25)"; }}
+                onMouseLeave={(e) => { e.currentTarget.style.background = "rgba(13,148,136,0.15)"; }}
+              >
+                <UserPlus className="h-3.5 w-3.5" />
+                Cadastrar
+              </Link>
+              <button
+                onClick={() => setCameraOn((prev) => !prev)}
+                className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-all"
+                style={{
+                  background: cameraOn ? "rgba(239,68,68,0.12)" : "rgba(34,197,94,0.12)",
+                  color: cameraOn ? "#F87171" : "#4ADE80",
+                  border: `1px solid ${cameraOn ? "rgba(239,68,68,0.3)" : "rgba(34,197,94,0.3)"}`,
+                }}
+              >
+                {cameraOn ? <VideoOff className="h-3.5 w-3.5" /> : <Video className="h-3.5 w-3.5" />}
+                {cameraOn ? "Desligar" : "Ligar"}
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
