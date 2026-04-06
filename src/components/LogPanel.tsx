@@ -32,15 +32,15 @@ const LogPanel = ({ logs }: { logs: LogEntry[] }) => {
   return (
     <div
       className="flex h-full w-80 flex-col"
-      style={{ background: "#0F172A", borderLeft: "1px solid rgba(255,255,255,0.08)" }}
+      style={{ background: "#FFFFFF", borderLeft: "1px solid #E2E8F0" }}
     >
       {/* Header */}
       <div
         className="flex items-center gap-2 px-4 py-3"
-        style={{ borderBottom: "1px solid rgba(255,255,255,0.08)" }}
+        style={{ borderBottom: "1px solid #E2E8F0" }}
       >
         <Activity className="h-4 w-4" style={{ color: "#0D9488" }} />
-        <span className="text-sm font-semibold" style={{ color: "#E2E8F0" }}>
+        <span className="text-sm font-semibold" style={{ color: "#1E293B" }}>
           Eventos
         </span>
         <span
@@ -64,7 +64,7 @@ const LogPanel = ({ logs }: { logs: LogEntry[] }) => {
           <div
             key={log.id}
             className="rounded-lg px-3 py-2.5 animate-slide-up"
-            style={{ background: "rgba(30,41,59,0.6)", border: "1px solid rgba(255,255,255,0.04)" }}
+            style={{ background: "#F8FAFC", border: "1px solid #E2E8F0" }}
           >
             <div className="flex items-center gap-2">
               <span

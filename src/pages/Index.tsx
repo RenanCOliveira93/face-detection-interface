@@ -62,13 +62,13 @@ const Index = () => {
   }, [connected]);
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden" style={{ background: "#0F172A" }}>
+    <div className="flex h-screen w-screen overflow-hidden" style={{ background: "#FFFFFF" }}>
       {/* Main monitor area */}
       <div className="relative flex-1">
         {cameraOn ? (
           <WebcamFeed useBackend={true} />
         ) : (
-          <div className="flex h-full w-full items-center justify-center" style={{ background: "#0F172A" }}>
+          <div className="flex h-full w-full items-center justify-center" style={{ background: "#F8FAFC" }}>
             <div className="text-center">
               <VideoOff className="h-16 w-16 mx-auto mb-4" style={{ color: "#334155" }} />
               <p className="text-lg font-medium" style={{ color: "#64748B" }}>Câmera desligada</p>
@@ -83,7 +83,7 @@ const Index = () => {
         <div className="absolute right-4 top-4 z-20 select-none flex items-center gap-3">
           <div
             className="flex items-center gap-2 rounded-lg px-3 py-2 backdrop-blur-md"
-            style={{ background: "rgba(15,23,42,0.7)", border: "1px solid rgba(255,255,255,0.1)" }}
+            style={{ background: "rgba(255,255,255,0.85)", border: "1px solid #E2E8F0" }}
           >
             {connected ? (
               <Wifi className="h-3.5 w-3.5" style={{ color: "#34D399" }} />
@@ -117,11 +117,11 @@ const Index = () => {
         <div className="absolute bottom-0 left-0 right-0 z-20">
           <div
             className="flex items-center justify-between px-5 py-3 backdrop-blur-md"
-            style={{ background: "rgba(15,23,42,0.75)", borderTop: "1px solid rgba(255,255,255,0.08)" }}
+            style={{ background: "rgba(255,255,255,0.85)", borderTop: "1px solid #E2E8F0" }}
           >
             {/* Logo + label */}
             <div className="flex items-center gap-3">
-              <img src={logo} alt="TeyaTech" className="h-6 brightness-0 invert opacity-80" />
+              <img src={logo} alt="TeyaTech" className="h-8" />
               <span className="text-xs font-medium" style={{ color: "#64748B" }}>
                 Sistema de Presença
               </span>

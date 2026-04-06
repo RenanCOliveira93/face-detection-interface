@@ -21,7 +21,7 @@ const WebcamFeed = ({ useBackend = true }: WebcamFeedProps) => {
   }
 
   return (
-    <div className="flex h-full w-full items-center justify-center" style={{ background: "#0F172A" }}>
+    <div className="flex h-full w-full items-center justify-center" style={{ background: "#F8FAFC" }}>
       <div className="text-center">
         <VideoOff className="h-16 w-16 mx-auto mb-4" style={{ color: "#334155" }} />
         <p className="text-lg font-medium" style={{ color: "#94A3B8" }}>

@@ -25,9 +25,9 @@ const DateTimeOverlay = () => {
     <div className="absolute left-4 top-4 z-20 select-none">
       <div
         className="rounded-lg px-4 py-3 backdrop-blur-md"
-        style={{ background: "rgba(15,23,42,0.7)", border: "1px solid rgba(255,255,255,0.1)" }}
+        style={{ background: "rgba(255,255,255,0.85)", border: "1px solid #E2E8F0" }}
       >
-        <div className="text-3xl font-semibold tracking-wide" style={{ color: "#F1F5F9", fontFamily: "'JetBrains Mono', monospace" }}>
+        <div className="text-3xl font-semibold tracking-wide" style={{ color: "#1E293B", fontFamily: "'JetBrains Mono', monospace" }}>
           {time}
         </div>
         <div className="mt-1 text-xs uppercase tracking-widest" style={{ color: "#64748B" }}>
