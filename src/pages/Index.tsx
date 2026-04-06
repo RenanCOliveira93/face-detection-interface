@@ -117,7 +117,7 @@ const Index = () => {
         <div className="absolute bottom-0 left-0 right-0 z-20">
           <div
             className="flex items-center justify-between px-5 py-3 backdrop-blur-md"
-            style={{ background: "rgba(15,23,42,0.75)", borderTop: "1px solid rgba(255,255,255,0.08)" }}
+            style={{ background: "rgba(255,255,255,0.85)", borderTop: "1px solid #E2E8F0" }}
           >
             {/* Logo + label */}
             <div className="flex items-center gap-3">

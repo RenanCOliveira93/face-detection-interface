@@ -64,7 +64,7 @@ const LogPanel = ({ logs }: { logs: LogEntry[] }) => {
           <div
             key={log.id}
             className="rounded-lg px-3 py-2.5 animate-slide-up"
-            style={{ background: "rgba(30,41,59,0.6)", border: "1px solid rgba(255,255,255,0.04)" }}
+            style={{ background: "#F8FAFC", border: "1px solid #E2E8F0" }}
           >
             <div className="flex items-center gap-2">
               <span
