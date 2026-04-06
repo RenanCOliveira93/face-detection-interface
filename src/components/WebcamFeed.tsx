@@ -1,61 +1,37 @@
-import { useRef, useEffect, useState } from "react";
+import { useState } from "react";
+import { videoFeedUrl } from "@/lib/api";
 
 interface WebcamFeedProps {
-  onStreamReady?: (stream: MediaStream) => void;
+  useBackend?: boolean;
 }
 
-const WebcamFeed = ({ onStreamReady }: WebcamFeedProps) => {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [error, setError] = useState<string | null>(null);
+const WebcamFeed = ({ useBackend = true }: WebcamFeedProps) => {
+  const [imgError, setImgError] = useState(false);
 
-  useEffect(() => {
-    let stream: MediaStream | null = null;
-
-    const startCamera = async () => {
-      try {
-        stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: "user", width: 1280, height: 720 },
-          audio: false,
-        });
-        if (videoRef.current) {
-          videoRef.current.srcObject = stream;
-        }
-        onStreamReady?.(stream);
-      } catch (err) {
-        setError("Câmera não disponível. Verifique as permissões.");
-        console.error("Webcam error:", err);
-      }
-    };
-
-    startCamera();
-
-    return () => {
-      stream?.getTracks().forEach((track) => track.stop());
-    };
-  }, [onStreamReady]);
-
-  if (error) {
+  if (useBackend && !imgError) {
     return (
-      <div className="flex h-full w-full items-center justify-center bg-background">
-        <div className="text-center">
-          <div className="mb-4 text-6xl">📷</div>
-          <p className="font-mono-display text-lg text-destructive glow-text">{error}</p>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Permita o acesso à câmera para continuar
-          </p>
-        </div>
-      </div>
+      <img
+        src={videoFeedUrl()}
+        alt="Video feed do backend"
+        className="h-full w-full object-cover"
+        onError={() => setImgError(true)}
+      />
     );
   }
 
+  // Fallback: mostrar mensagem se o backend não estiver acessível
   return (
-    <video
-      ref={videoRef}
-      autoPlay
-      playsInline
-      muted
-      className="h-full w-full object-cover"
-    />
+    <div className="flex h-full w-full items-center justify-center bg-background">
+      <div className="text-center">
+        <div className="mb-4 text-6xl">📷</div>
+        <p className="font-mono-display text-lg text-destructive glow-text">
+          {imgError ? "Backend não acessível" : "Câmera não disponível"}
+        </p>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Verifique se o servidor Flask está rodando em localhost:5000
+        </p>
+      </div>
+    </div>
   );
 };
 
