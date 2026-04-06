@@ -121,7 +121,7 @@ const Index = () => {
           >
             {/* Logo + label */}
             <div className="flex items-center gap-3">
-              <img src={logo} alt="TeyaTech" className="h-6 brightness-0 invert opacity-80" />
+              <img src={logo} alt="TeyaTech" className="h-8" />
               <span className="text-xs font-medium" style={{ color: "#64748B" }}>
                 Sistema de Presença
               </span>
