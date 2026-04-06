@@ -14,7 +14,83 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      presence_events: {
+        Row: {
+          direction: string
+          event_at: string
+          face_id: string | null
+          id: string
+          match_score: number | null
+          message_info: string | null
+          message_ok: boolean | null
+          student_id: string
+        }
+        Insert: {
+          direction: string
+          event_at?: string
+          face_id?: string | null
+          id?: string
+          match_score?: number | null
+          message_info?: string | null
+          message_ok?: boolean | null
+          student_id: string
+        }
+        Update: {
+          direction?: string
+          event_at?: string
+          face_id?: string | null
+          id?: string
+          match_score?: number | null
+          message_info?: string | null
+          message_ok?: boolean | null
+          student_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "presence_events_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      students: {
+        Row: {
+          created_at: string
+          email: string | null
+          face_id: string | null
+          full_name: string
+          id: string
+          notes: string | null
+          phone: string
+          photo_url: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          face_id?: string | null
+          full_name: string
+          id?: string
+          notes?: string | null
+          phone: string
+          photo_url?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          face_id?: string | null
+          full_name?: string
+          id?: string
+          notes?: string | null
+          phone?: string
+          photo_url?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
