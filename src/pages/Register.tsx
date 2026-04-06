@@ -111,15 +111,14 @@ const Register = () => {
 
     for (const row of valid) {
       try {
-        const fd = new FormData();
-        fd.append("name", row.name);
-        fd.append("phone", row.phone);
-        if (row.email) fd.append("email", row.email);
-        if (row.notes) fd.append("notes", row.notes);
-        if (row.id) fd.append("id", row.id);
-        if (row.photo) fd.append("image", row.photo);
-
-        const result = await registerStudent(fd);
+        const result = await registerStudent({
+          name: row.name,
+          phone: row.phone,
+          email: row.email || undefined,
+          notes: row.notes || undefined,
+          id: row.id || undefined,
+          photo: row.photo,
+        });
         if (result.success) {
           success++;
         } else {
