@@ -83,7 +83,7 @@ const Index = () => {
         <div className="absolute right-4 top-4 z-20 select-none flex items-center gap-3">
           <div
             className="flex items-center gap-2 rounded-lg px-3 py-2 backdrop-blur-md"
-            style={{ background: "rgba(15,23,42,0.7)", border: "1px solid rgba(255,255,255,0.1)" }}
+            style={{ background: "rgba(255,255,255,0.85)", border: "1px solid #E2E8F0" }}
           >
             {connected ? (
               <Wifi className="h-3.5 w-3.5" style={{ color: "#34D399" }} />
