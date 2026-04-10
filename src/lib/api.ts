@@ -1,5 +1,3 @@
-import { supabase } from "@/integrations/supabase/client";
-
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
 
 export const apiUrl = (path: string) => `${API_BASE}${path}`;
@@ -63,24 +61,12 @@ export async function fetchPresenceEvents(): Promise<{ active_tracks: number; ev
   return res.json();
 }
 
-// --- Supabase endpoints (student CRUD) ---
-
-function slugify(name: string): string {
-  return name
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, "_")
-    .replace(/^_|_$/g, "");
-}
+// --- Flask endpoints (student CRUD) ---
 
 export async function fetchFaces(): Promise<RegisteredFace[]> {
-  const { data, error } = await supabase
-    .from("students")
-    .select("*")
-    .order("created_at", { ascending: false });
-  if (error) throw error;
-  return data || [];
+  const res = await fetch(apiUrl("/api/faces"));
+  if (!res.ok) throw new Error("Falha ao buscar alunos");
+  return res.json();
 }
 
 export async function registerStudent(student: {
@@ -92,41 +78,16 @@ export async function registerStudent(student: {
   photo?: File | null;
 }): Promise<{ success: boolean; student?: RegisteredFace; error?: string }> {
   try {
-    const faceId = student.id || slugify(student.name);
-    let photoUrl: string | null = null;
+    const fd = new FormData();
+    fd.append("name", student.name);
+    fd.append("phone", student.phone);
+    if (student.email) fd.append("email", student.email);
+    if (student.notes) fd.append("notes", student.notes);
+    if (student.id) fd.append("id", student.id);
+    if (student.photo) fd.append("image", student.photo);
 
-    // Upload photo if provided
-    if (student.photo) {
-      const ext = student.photo.name.split(".").pop() || "jpg";
-      const path = `${faceId}.${ext}`;
-      const { error: uploadError } = await supabase.storage
-        .from("student-photos")
-        .upload(path, student.photo, { upsert: true });
-      if (uploadError) throw uploadError;
-      const { data: urlData } = supabase.storage
-        .from("student-photos")
-        .getPublicUrl(path);
-      photoUrl = urlData.publicUrl;
-    }
-
-    const { data, error } = await supabase
-      .from("students")
-      .upsert(
-        {
-          face_id: faceId,
-          full_name: student.name,
-          phone: student.phone,
-          email: student.email || null,
-          notes: student.notes || null,
-          photo_url: photoUrl,
-        },
-        { onConflict: "face_id" }
-      )
-      .select()
-      .single();
-
-    if (error) throw error;
-    return { success: true, student: data };
+    const res = await fetch(apiUrl("/api/register"), { method: "POST", body: fd });
+    return res.json();
   } catch (err: any) {
     return { success: false, error: err.message || "Erro desconhecido" };
   }
