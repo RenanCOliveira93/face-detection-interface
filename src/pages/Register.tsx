@@ -31,7 +31,7 @@ const Register = () => {
     retry: 1,
   });
 
-  const updateRow = (index: number, field: keyof StudentRow, value: any) => {
+  const updateRow = <K extends keyof StudentRow>(index: number, field: K, value: StudentRow[K]) => {
     setRows((prev) => prev.map((r, i) => (i === index ? { ...r, [field]: value } : r)));
   };
 

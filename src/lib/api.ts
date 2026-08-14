@@ -1,8 +1,25 @@
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
+const SCHOOL_KEY = import.meta.env.VITE_SCHOOL_KEY || "";
 
 export const apiUrl = (path: string) => `${API_BASE}${path}`;
 
 export const videoFeedUrl = () => apiUrl("/video_feed");
+
+const authHeaders = (): HeadersInit => {
+  if (!SCHOOL_KEY) {
+    throw new Error("VITE_SCHOOL_KEY não configurada");
+  }
+  return { "X-School-Key": SCHOOL_KEY };
+};
+
+async function apiFetch(path: string, init: RequestInit = {}): Promise<Response> {
+  const headers = new Headers(init.headers);
+  Object.entries(authHeaders()).forEach(([key, value]) => headers.set(key, String(value)));
+  const response = await fetch(apiUrl(path), { ...init, headers });
+  if (response.status === 401) throw new Error("Chave da escola inválida ou ausente");
+  if (response.status === 403) throw new Error("Usuário sem permissão para esta operação");
+  return response;
+}
 
 export interface BackendStatus {
   status: "idle" | "recognized" | "unknown";
@@ -47,16 +64,37 @@ export interface RegisteredFace {
   created_at?: string;
 }
 
+export interface AttendanceBookItem {
+  face_id: string;
+  full_name: string;
+  classroom_id: number | null;
+  classroom_name: string | null;
+  first_entry_at: string | null;
+  last_exit_at: string | null;
+  status: "presente" | "ausente" | "inconsistente";
+  total_transitions: number;
+}
+
+export interface AttendanceBook {
+  date: string;
+  timezone: string;
+  total_students: number;
+  present: number;
+  absent: number;
+  inconsistent: number;
+  items: AttendanceBookItem[];
+}
+
 // --- Flask backend endpoints (camera/recognition) ---
 
 export async function fetchStatus(): Promise<BackendStatus> {
-  const res = await fetch(apiUrl("/api/status"));
+  const res = await apiFetch("/api/status");
   if (!res.ok) throw new Error("Falha ao buscar status");
   return res.json();
 }
 
 export async function fetchPresenceEvents(): Promise<{ active_tracks: number; events: PresenceEvent[] }> {
-  const res = await fetch(apiUrl("/api/presence_events"));
+  const res = await apiFetch("/api/presence_events");
   if (!res.ok) throw new Error("Falha ao buscar eventos");
   return res.json();
 }
@@ -64,7 +102,7 @@ export async function fetchPresenceEvents(): Promise<{ active_tracks: number; ev
 // --- Flask endpoints (student CRUD) ---
 
 export async function fetchFaces(): Promise<RegisteredFace[]> {
-  const res = await fetch(apiUrl("/api/faces"));
+  const res = await apiFetch("/api/faces");
   if (!res.ok) throw new Error("Falha ao buscar alunos");
   return res.json();
 }
@@ -86,9 +124,16 @@ export async function registerStudent(student: {
     if (student.id) fd.append("id", student.id);
     if (student.photo) fd.append("image", student.photo);
 
-    const res = await fetch(apiUrl("/api/register"), { method: "POST", body: fd });
-    return res.json();
-  } catch (err: any) {
-    return { success: false, error: err.message || "Erro desconhecido" };
+    const res = await apiFetch("/api/register", { method: "POST", body: fd });
+    const payload = await res.json();
+    return res.ok ? payload : { success: false, error: payload.error || "Falha no cadastro" };
+  } catch (err: unknown) {
+    return { success: false, error: err instanceof Error ? err.message : "Erro desconhecido" };
   }
+}
+
+export async function fetchAttendanceBook(date: string): Promise<AttendanceBook> {
+  const res = await apiFetch(`/api/attendance-book?date=${encodeURIComponent(date)}`);
+  if (!res.ok) throw new Error("Falha ao buscar livro de ponto");
+  return res.json();
 }

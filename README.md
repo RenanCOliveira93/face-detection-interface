@@ -71,3 +71,24 @@ Yes, you can!
 To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
 
 Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+# Interface TeyaTech
+
+Interface local para o backend `face-detection-mvp`.
+
+## Configuração
+
+```bash
+npm install
+cp .env.example .env.local
+```
+
+Preencha `VITE_SCHOOL_KEY` com a `admin_key` ou `professor_key` gerada pelo backend.
+Para o seed mock, consulte `database/mock_school_manifest.json` no repositório do backend.
+Nunca envie `.env.local` ao Git: variáveis `VITE_*` são incorporadas ao JavaScript do navegador.
+
+```bash
+npm run dev
+```
+
+O backend deve estar em `http://localhost:5000`. A interface fica em
+`http://localhost:8080` e oferece monitor, cadastro e livro de ponto digital.
