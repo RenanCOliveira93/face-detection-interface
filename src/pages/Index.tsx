@@ -4,7 +4,7 @@ import WebcamFeed from "@/components/WebcamFeed";
 import DateTimeOverlay from "@/components/DateTimeOverlay";
 import LogPanel, { type LogEntry } from "@/components/LogPanel";
 import { useBackendStatus } from "@/hooks/useBackendStatus";
-import { UserPlus, Video, VideoOff, Wifi, WifiOff } from "lucide-react";
+import { UserPlus, Video, VideoOff, Wifi, WifiOff, ClipboardList } from "lucide-react";
 import logo from "@/assets/logo-teyatech.png";
 
 const Index = () => {
@@ -12,6 +12,7 @@ const Index = () => {
   const [alert, setAlert] = useState(false);
   const [cameraOn, setCameraOn] = useState(true);
   const { status, events, connected } = useBackendStatus({ enabled: cameraOn });
+  const statusValue = status?.status;
 
   const addLog = useCallback((message: string, type: LogEntry["type"]) => {
     const entry: LogEntry = {
@@ -49,17 +50,16 @@ const Index = () => {
   }, [events, lastEventId, addLog]);
 
   useEffect(() => {
-    if (!status) return;
-    if (status.status === "unknown") {
+    if (statusValue === "unknown") {
       addLog("Acesso Negado — Face não reconhecida", "error");
     }
-  }, [status?.status]);
+  }, [statusValue, addLog]);
 
   useEffect(() => {
     if (connected) {
       addLog("Conectado ao backend", "info");
     }
-  }, [connected]);
+  }, [connected, addLog]);
 
   return (
     <div className="flex h-screen w-screen overflow-hidden" style={{ background: "#FFFFFF" }}>
@@ -129,6 +129,9 @@ const Index = () => {
 
             {/* Controls */}
             <div className="flex items-center gap-2">
+              <Link to="/ponto" className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700">
+                <ClipboardList className="h-3.5 w-3.5" /> Livro de ponto
+              </Link>
               <Link
                 to="/cadastro"
                 className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-all"
