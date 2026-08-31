@@ -1,10 +1,15 @@
 import { useEffect, useCallback, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 import WebcamFeed from "@/components/WebcamFeed";
 import DateTimeOverlay from "@/components/DateTimeOverlay";
 import LogPanel, { type LogEntry } from "@/components/LogPanel";
 import { useBackendStatus } from "@/hooks/useBackendStatus";
-import { UserPlus, Video, VideoOff, Wifi, WifiOff, ClipboardList } from "lucide-react";
+import { useAuth } from "@/contexts/AuthContext";
+import {
+  UserPlus, Video, VideoOff, Wifi, WifiOff, ClipboardList, GraduationCap,
+  ClipboardCheck, Settings, LogIn, LogOut, FileBarChart,
+} from "lucide-react";
 import logo from "@/assets/logo-teyatech.png";
 
 const Index = () => {
@@ -13,6 +18,14 @@ const Index = () => {
   const [cameraOn, setCameraOn] = useState(true);
   const { status, events, connected } = useBackendStatus({ enabled: cameraOn });
   const statusValue = status?.status;
+  const { principal, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    await logout();
+    toast.success("Sessão encerrada");
+    navigate("/login");
+  };
 
   const addLog = useCallback((message: string, type: LogEntry["type"]) => {
     const entry: LogEntry = {
@@ -132,6 +145,31 @@ const Index = () => {
               <Link to="/ponto" className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700">
                 <ClipboardList className="h-3.5 w-3.5" /> Livro de ponto
               </Link>
+              <Link to="/aula" className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700">
+                <GraduationCap className="h-3.5 w-3.5" /> Aula do professor
+              </Link>
+              <Link to="/notas" className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700">
+                <ClipboardCheck className="h-3.5 w-3.5" /> Notas
+              </Link>
+              <Link to="/boletim" className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700">
+                <FileBarChart className="h-3.5 w-3.5" /> Boletim
+              </Link>
+              <Link to="/admin" className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700">
+                <Settings className="h-3.5 w-3.5" /> Admin
+              </Link>
+              {principal ? (
+                <button
+                  onClick={handleLogout}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700"
+                  title={`Logado como ${principal.full_name || principal.role}`}
+                >
+                  <LogOut className="h-3.5 w-3.5" /> Sair
+                </button>
+              ) : (
+                <Link to="/login" className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700">
+                  <LogIn className="h-3.5 w-3.5" /> Entrar
+                </Link>
+              )}
               <Link
                 to="/cadastro"
                 className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-all"
